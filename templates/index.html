@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+
+{% block title %}AI Reel Generator - Create Amazing Instagram Reels{% endblock %}
+
+{% block content %}
+<section class="hero-section">
+    <div class="container">
+        <div class="hero-badge">⚡ AI-Powered Reel Creation</div>
+        <h1 class="hero-title">Create <span class="text-gradient">Amazing</span> Instagram Reels with AI</h1>
+        <p class="hero-subtitle">Transform your images into engaging reels with our AI-powered platform. Just upload, describe, and let the magic happen.</p>
+        <div class="hero-buttons">
+            <a href="/create" class="cta-button primary" id="hero-create-btn">
+                <i class="fas fa-rocket"></i> Start Creating Now
+            </a>
+            <a href="/gallery" class="cta-button secondary" id="hero-gallery-btn">
+                <i class="fas fa-play"></i> View Gallery
+            </a>
+        </div>
+    </div>
+</section>
+
+<section class="features-section">
+    <div class="container">
+        <h2 class="section-title">Why Choose <span class="text-gradient">ReelFlow</span>?</h2>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <div class="feature-icon-wrapper">
+                        <i class="fas fa-magic feature-icon"></i>
+                    </div>
+                    <h3>AI-Powered Editing</h3>
+                    <p>Let our AI analyze and enhance your videos automatically with intelligent processing</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <div class="feature-icon-wrapper">
+                        <i class="fas fa-film feature-icon"></i>
+                    </div>
+                    <h3>Smart Stitching</h3>
+                    <p>Seamlessly combine multiple clips into perfect reels with smooth transitions</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <div class="feature-icon-wrapper">
+                        <i class="fas fa-microphone feature-icon"></i>
+                    </div>
+                    <h3>AI Voice Generation</h3>
+                    <p>Add AI-generated voiceovers from your text descriptions instantly</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="showcase-section">
+    <div class="container">
+        <h2 class="section-title">Featured <span class="text-gradient">Creations</span></h2>
+        <div class="image-grid">
+            <img src="{{ url_for('static', filename='1.jpg') }}" alt="Reel Example 1" class="showcase-image">
+            <img src="{{ url_for('static', filename='2.jpg') }}" alt="Reel Example 2" class="showcase-image">
+            <img src="{{ url_for('static', filename='3.jpg') }}" alt="Reel Example 3" class="showcase-image">
+            <img src="{{ url_for('static', filename='4.jpg') }}" alt="Reel Example 4" class="showcase-image">
+            <img src="{{ url_for('static', filename='5.jpg') }}" alt="Reel Example 5" class="showcase-image">
+        </div>
+    </div>
+</section>
+{% endblock %}

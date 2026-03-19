@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+
+{% block title %}Create Reel - AI Reel Generator{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/create.css') }}">
+{% endblock %}
+
+{% block content %}
+<section class="upload-section">
+    <div class="container">
+        <div class="upload-container">
+            <div class="upload-header">
+                <div class="upload-icon-wrapper">
+                    <i class="fas fa-video"></i>
+                </div>
+                <h1 class="upload-title">Create Your <span class="text-gradient">Reel</span></h1>
+                <p class="upload-instructions">Upload your image files and add a description for the AI voiceover. You can upload multiple files.</p>
+            </div>
+
+            <form action="/create" enctype="multipart/form-data" method="post" class="dropzone" id="myDropzone">
+                <div class="form-section">
+                    <label class="form-section-label"><i class="fas fa-images"></i> Upload Images</label>
+                    <div class="fallback">
+                        <div id="fileInputs">
+                            <div class="file-input-group">
+                                <input name="file1" type="file" class="file-input" />
+                                <input name="uuid" type="hidden" value="{{myid}}">
+                                <button type="button" class="remove-file-btn" onclick="removeFileInput(this)"
+                                    disabled>×</button>
+                            </div>
+                        </div>
+                        <button type="button" class="add-file-btn" onclick="addFileInput()"><i class="fas fa-plus"></i> Add File</button>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <label class="form-section-label"><i class="fas fa-microphone"></i> Voice Description</label>
+                    <div class="text-input-container">
+                        <textarea class="text-input" id="textInput" name="text"
+                            placeholder="Enter text for AI voiceover generation..." rows="4"></textarea>
+                    </div>
+                </div>
+
+                <button type="submit" class="submit-btn" id="submitBtn">
+                    <i class="fas fa-rocket"></i> Create Reel
+                </button>
+            </form>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    let fileCounter = 2; // Start from 2 since we already have file1
+
+    function addFileInput() {
+        const fileInputs = document.getElementById('fileInputs');
+        const newFileInput = document.createElement('div');
+        newFileInput.className = 'file-input-group';
+        newFileInput.innerHTML = `
+            <input name="file${fileCounter}" type="file" class="file-input" />
+            <button type="button" class="remove-file-btn" onclick="removeFileInput(this)">×</button>
+        `;
+        fileInputs.appendChild(newFileInput);
+        fileCounter++;
+    }
+
+    function removeFileInput(button) {
+        const fileInputGroup = button.parentElement;
+        fileInputGroup.remove();
+    }
+</script>
+{% endblock %}

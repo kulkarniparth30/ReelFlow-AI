@@ -1,0 +1,268 @@
+/* ===== Create Page ===== */
+.upload-section {
+    padding: 4rem 0;
+    min-height: 70vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+}
+
+.upload-container {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 2.5rem;
+    background: var(--bg-card);
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    box-shadow: var(--shadow-card);
+}
+
+.upload-header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.upload-icon-wrapper {
+    width: 72px;
+    height: 72px;
+    border-radius: 20px;
+    background: rgba(230, 57, 70, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem;
+    font-size: 1.8rem;
+    color: var(--red-primary);
+    border: 1px solid var(--border-color);
+}
+
+.upload-title {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    color: var(--text-primary);
+}
+
+.upload-instructions {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+/* ===== Form Sections ===== */
+.form-section {
+    margin-bottom: 1.5rem;
+}
+
+.form-section-label {
+    display: block;
+    font-weight: 600;
+    font-size: 0.9rem;
+    margin-bottom: 0.8rem;
+    color: var(--text-primary);
+    letter-spacing: 0.3px;
+}
+
+.form-section-label i {
+    color: var(--red-primary);
+    margin-right: 0.4rem;
+}
+
+/* ===== Dropzone ===== */
+.dropzone {
+    border: none !important;
+    border-radius: 16px !important;
+    background: transparent !important;
+    min-height: auto !important;
+    padding: 0 !important;
+}
+
+/* ===== File Input ===== */
+.file-input-group {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+    gap: 10px;
+}
+
+.file-input {
+    flex: 1;
+    padding: 10px 14px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    background-color: var(--bg-secondary);
+    color: var(--text-primary);
+    font-size: 0.9rem;
+    transition: var(--transition-smooth);
+}
+
+.file-input:hover {
+    border-color: var(--border-color);
+}
+
+.file-input:focus {
+    outline: none;
+    border-color: var(--red-primary);
+    box-shadow: 0 0 0 3px rgba(230, 57, 70, 0.1);
+}
+
+/* Firefox / Chrome file input text */
+.file-input::file-selector-button {
+    background: rgba(230, 57, 70, 0.1);
+    color: var(--red-light);
+    border: 1px solid var(--border-color);
+    padding: 6px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 500;
+    font-family: 'Inter', sans-serif;
+    transition: var(--transition-smooth);
+    margin-right: 10px;
+}
+
+.file-input::file-selector-button:hover {
+    background: rgba(230, 57, 70, 0.2);
+}
+
+/* ===== Add File Button ===== */
+.add-file-btn {
+    background: transparent;
+    color: var(--red-light);
+    border: 1px dashed var(--border-color);
+    padding: 10px 20px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 500;
+    margin: 10px 0;
+    transition: var(--transition-smooth);
+    font-family: 'Inter', sans-serif;
+}
+
+.add-file-btn:hover {
+    background: rgba(230, 57, 70, 0.1);
+    border-color: var(--red-primary);
+}
+
+.add-file-btn i {
+    margin-right: 0.3rem;
+}
+
+/* ===== Remove File Button ===== */
+.remove-file-btn {
+    background: rgba(230, 57, 70, 0.1);
+    color: var(--red-light);
+    border: 1px solid var(--border-color);
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition-smooth);
+    flex-shrink: 0;
+}
+
+.remove-file-btn:hover {
+    background: var(--red-primary);
+    color: white;
+}
+
+.remove-file-btn:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+/* ===== Text Input / Textarea ===== */
+.text-input-container {
+    margin: 0;
+}
+
+.text-input {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    background-color: var(--bg-secondary);
+    font-size: 0.95rem;
+    color: var(--text-primary);
+    resize: vertical;
+    min-height: 100px;
+    transition: var(--transition-smooth);
+    font-family: 'Inter', sans-serif;
+    line-height: 1.5;
+}
+
+.text-input:hover {
+    border-color: var(--border-color);
+}
+
+.text-input:focus {
+    outline: none;
+    border-color: var(--red-primary);
+    box-shadow: 0 0 0 3px rgba(230, 57, 70, 0.1);
+}
+
+.text-input::placeholder {
+    color: var(--text-muted);
+}
+
+/* ===== Submit Button ===== */
+.submit-btn {
+    background: linear-gradient(135deg, var(--red-primary), var(--red-dark));
+    color: white;
+    padding: 1rem 2rem;
+    border: none;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 1rem;
+    margin-top: 1.5rem;
+    width: 100%;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+    font-family: 'Inter', sans-serif;
+    box-shadow: 0 4px 20px rgba(230, 57, 70, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.submit-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 30px rgba(230, 57, 70, 0.5);
+}
+
+.submit-btn:active {
+    transform: translateY(-1px);
+}
+
+.submit-btn:disabled {
+    background: var(--text-muted);
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+#fileInputs {
+    margin-bottom: 10px;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+    .upload-container {
+        padding: 1.5rem;
+        margin: 0 1rem;
+    }
+
+    .file-input-group {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .remove-file-btn {
+        align-self: flex-end;
+    }
+}

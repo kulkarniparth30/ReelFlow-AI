@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block title %}Gallery - AI Reel Generator{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/gallery.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="container gallery-container">
+    <h1 class="gallery-title"><i class="fas fa-play-circle"></i> Reel <span class="text-gradient">Gallery</span></h1>
+    <p class="gallery-subtitle">Your AI-generated masterpieces</p>
+
+    {% if reels %}
+    <div class="gallery-grid">
+        {% for reel in reels %}
+        <div class="gallery-item reel-card">
+            <video src="/static/reels/{{reel}}" controls></video>
+            <div class="reel-info">
+                <span class="reel-badge"><i class="fas fa-film"></i> Reel</span>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty-state">
+        <i class="fas fa-photo-video empty-icon"></i>
+        <h3>No reels yet</h3>
+        <p>Create your first AI-powered reel to see it here!</p>
+        <a href="/create" class="cta-button primary"><i class="fas fa-plus"></i> Create Reel</a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
