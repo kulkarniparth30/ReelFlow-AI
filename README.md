@@ -1,10 +1,10 @@
 # 🔥 ReelFlow AI
 
-**AI-powered Instagram Reel Generator** — Upload your images, add a text description, and let AI create a fully narrated reel for you automatically.
+**AI-powered Instagram Reel Generator** — Upload your images, add a text description, choose music & transitions, and let AI create a fully narrated reel for you automatically.
 
 ![Python](https://img.shields.io/badge/Python-3.13-blue?logo=python&logoColor=white)
 ![Flask](https://img.shields.io/badge/Flask-Web_App-black?logo=flask)
-![ElevenLabs](https://img.shields.io/badge/ElevenLabs-AI_Voice-red?logo=elevenlabs)
+![gTTS](https://img.shields.io/badge/gTTS-Text_to_Speech-orange)
 ![FFmpeg](https://img.shields.io/badge/FFmpeg-Video_Processing-green?logo=ffmpeg)
 ![License](https://img.shields.io/badge/License-MIT-yellow)
 
@@ -12,13 +12,18 @@
 
 ## ✨ Features
 
-- **🎙️ AI Voiceover Generation** — Converts your text descriptions into realistic voiceovers using ElevenLabs AI
+- **🎙️ AI Voiceover Generation** — Converts your text descriptions into voiceovers using Google Text-to-Speech (gTTS) — completely free, no API key needed
 - **🎬 Automatic Reel Creation** — Stitches uploaded images with AI-generated audio into a 1080×1920 vertical reel
 - **📂 Multi-Image Upload** — Upload multiple images at once to create a slideshow-style reel
-- **🎨 Modern Dark UI** — Sleek black and red themed interface with glassmorphism, micro-animations, and gradient effects
-- **📱 Responsive Design** — Looks great on desktop and mobile screens
-- **🖼️ Reel Gallery** — Browse and play all your generated reels in a beautiful gallery view
-- **⚡ Background Processing** — Reels are generated in the background via a queue-based worker process
+- **⏱️ Per-Image Duration** — Set individual display durations for each uploaded image
+- **📝 Text Overlays** — Add captions per image that get burned onto the video
+- **🎵 Background Music** — Mix background music tracks behind the voiceover at the perfect volume
+- **🎞️ 8+ Transition Effects** — Fade, Ken Burns Zoom, Zoom Out, Slide Left/Right, Blur, Rotate, or Hard Cut
+- **📊 Real-Time Progress** — Live progress bar tracks your reel through each stage (Queued → Audio → Video → Done)
+- **🔔 Navigation Resilience** — Navigate freely while your reel generates; a glowing navbar indicator keeps you updated
+- **⬇️ Download & Share** — One-click download and copy-link buttons on every reel in the gallery
+- **🎨 Premium Dark UI** — Sleek 3D glassmorphism interface with floating shapes, interactive tilt cards, and micro-animations
+- **📱 Responsive Design** — Looks great on desktop and mobile at any zoom level
 
 ---
 
@@ -28,8 +33,8 @@
 | ---------------- | ----------------------------------- |
 | **Backend**      | Python, Flask                       |
 | **Frontend**     | HTML5, CSS3, Bootstrap 5, Jinja2    |
-| **AI Voice**     | ElevenLabs Text-to-Speech API       |
-| **Video Engine** | FFmpeg (concat, libx264, AAC)       |
+| **AI Voice**     | gTTS (Google Text-to-Speech)        |
+| **Video Engine** | FFmpeg (concat, libx264, AAC, amix) |
 | **Font**         | Google Fonts (Inter)                |
 | **Icons**        | Font Awesome 6                      |
 
@@ -39,21 +44,22 @@
 
 ```
 ReelFlow-AI/
-├── main.py                 # Flask web server (routes & file uploads)
+├── main.py                 # Flask web server (routes, file uploads, API endpoints)
 ├── generate_process.py     # Background worker that processes the reel queue
-├── text_to_audio.py        # ElevenLabs API integration for AI voiceover
-├── config.py               # API keys (not tracked in git)
+├── text_to_audio.py        # gTTS integration for AI voiceover generation
+├── config.py               # Configuration file (gitignored)
 ├── done.txt                # Tracks processed folders
 ├── templates/
-│   ├── base.html           # Base layout with navbar & footer
-│   ├── index.html          # Landing page
-│   ├── create.html         # Reel creation form
-│   └── gallery.html        # Reel gallery viewer
+│   ├── base.html           # Base layout with navbar, footer & processing indicator
+│   ├── index.html          # Landing page with 3D effects & feature showcase
+│   ├── create.html         # Reel creation form with live progress tracking
+│   └── gallery.html        # Reel gallery with download & share buttons
 ├── static/
 │   ├── css/
-│   │   ├── style.css       # Global styles & theme
-│   │   ├── create.css      # Create page styles
+│   │   ├── style.css       # Global styles, 3D effects & theme
+│   │   ├── create.css      # Create page glassmorphism styles
 │   │   └── gallery.css     # Gallery page styles
+│   ├── songs/              # Background music tracks (.mp3)
 │   ├── reels/              # Generated reel videos (auto-created)
 │   └── *.jpg               # Showcase images for landing page
 └── user_uploads/           # Uploaded images & generated audio (auto-created)
@@ -67,7 +73,6 @@ ReelFlow-AI/
 
 - **Python 3.10+**
 - **FFmpeg** — installed and available in your system PATH ([download](https://ffmpeg.org/download.html))
-- **ElevenLabs API Key** — sign up at [elevenlabs.io](https://elevenlabs.io)
 
 ### Installation
 
@@ -79,20 +84,18 @@ ReelFlow-AI/
 
 2. **Install Python dependencies**
    ```bash
-   pip install flask elevenlabs python-dotenv werkzeug
+   pip install flask gTTS werkzeug
    ```
 
-3. **Create `config.py`** in the project root with your API key:
-   ```python
-   ELEVENLABS_API_KEY = "your_elevenlabs_api_key_here"
-   ```
-
-4. **Create required directories and files**
+3. **Create required directories and files**
    ```bash
    mkdir user_uploads
    mkdir static/reels
    echo. > done.txt
    ```
+
+4. **(Optional) Add background music**
+   Place `.mp3` files in the `static/songs/` directory. They will automatically appear in the music dropdown.
 
 ### Running the App
 
@@ -114,15 +117,30 @@ Then open **http://127.0.0.1:5000** in your browser.
 
 ## 📖 How It Works
 
-1. **Upload** — Go to `/create`, upload your images, and enter a text description
-2. **Queue** — The uploaded files and description are saved to a unique folder in `user_uploads/`
-3. **Voice Generation** — The background worker picks up new folders and generates an AI voiceover from your text using ElevenLabs
-4. **Reel Stitching** — FFmpeg combines the images and audio into a vertical 1080×1920 MP4 reel
-5. **Gallery** — The finished reel appears in the `/gallery` page, ready to download and share
+1. **Upload** — Go to `/create`, upload images, set durations, add captions, and enter a voiceover script
+2. **Customize** — Choose a background music track and transition effect
+3. **Generate** — Click "Create Reel" and watch the real-time progress bar
+4. **Queue** — The background worker generates the voiceover and stitches everything together with FFmpeg
+5. **Gallery** — The finished reel appears in `/gallery` with download and share buttons
 
 ```
-User Upload → Text-to-Speech (ElevenLabs) → FFmpeg Concat → Final Reel (.mp4)
+User Upload → Text-to-Speech (gTTS) → FFmpeg (transitions + captions + music) → Final Reel (.mp4)
 ```
+
+---
+
+## 🎞️ Available Transitions
+
+| Transition      | Description                           |
+| --------------- | ------------------------------------- |
+| **None**        | Hard cut between images               |
+| **Fade**        | Smooth fade in/out                    |
+| **Ken Burns**   | Cinematic slow zoom in                |
+| **Zoom Out**    | Starts zoomed in, slowly pulls back   |
+| **Slide Left**  | Smooth horizontal scroll left         |
+| **Slide Right** | Smooth horizontal scroll right        |
+| **Blur**        | Brief blur pulse between images       |
+| **Rotate**      | Subtle rotation oscillation           |
 
 ---
 
@@ -130,17 +148,18 @@ User Upload → Text-to-Speech (ElevenLabs) → FFmpeg Concat → Final Reel (.m
 
 | Home Page | Create Reel | Gallery |
 | --------- | ----------- | ------- |
-| Dark themed landing with feature cards | Upload form with AI voice input | Video gallery with reel cards |
+| 3D themed landing with floating shapes & tilt cards | Upload form with captions, music & transitions | Video gallery with download & share |
 
 ---
 
 ## ⚙️ Configuration
 
-| Variable             | Description                    | File       |
-| -------------------- | ------------------------------ | ---------- |
-| `ELEVENLABS_API_KEY` | Your ElevenLabs API key        | `config.py`|
-| `UPLOAD_FOLDER`      | Upload directory (default: `user_uploads`) | `main.py` |
-| Voice ID             | ElevenLabs voice preset (default: Adam) | `text_to_audio.py` |
+| Variable        | Description                                        | File       |
+| --------------- | -------------------------------------------------- | ---------- |
+| `UPLOAD_FOLDER` | Upload directory (default: `user_uploads`)          | `main.py`  |
+| Songs directory | Background music files in `static/songs/`           | Filesystem |
+
+> **Note:** No API keys are required! This project uses gTTS (Google Text-to-Speech) which is completely free and works offline.
 
 ---
 

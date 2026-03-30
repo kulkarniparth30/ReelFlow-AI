@@ -3,7 +3,7 @@
 {% block title %}Gallery - AI Reel Generator{% endblock %}
 
 {% block extra_css %}
-<link rel="stylesheet" href="{{ url_for('static', filename='css/gallery.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/gallery.css') }}?v=3.0">
 {% endblock %}
 
 {% block content %}
@@ -18,6 +18,14 @@
             <video src="/static/reels/{{reel}}" controls></video>
             <div class="reel-info">
                 <span class="reel-badge"><i class="fas fa-film"></i> Reel</span>
+                <div class="reel-actions">
+                    <a href="/download/{{reel}}" class="action-btn download-btn" title="Download">
+                        <i class="fas fa-download"></i>
+                    </a>
+                    <button class="action-btn share-btn" title="Copy Link" onclick="copyReelLink('{{reel}}', this)">
+                        <i class="fas fa-link"></i>
+                    </button>
+                </div>
             </div>
         </div>
         {% endfor %}
@@ -31,4 +39,27 @@
     </div>
     {% endif %}
 </div>
+
+<!-- Toast notification -->
+<div id="toast" class="toast-notification">
+    <i class="fas fa-check-circle"></i> Link copied to clipboard!
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    function copyReelLink(reel, btn) {
+        const url = window.location.origin + '/static/reels/' + reel;
+        navigator.clipboard.writeText(url).then(() => {
+            // Show toast
+            const toast = document.getElementById('toast');
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 2500);
+            
+            // Visual feedback on button
+            btn.innerHTML = '<i class="fas fa-check"></i>';
+            setTimeout(() => btn.innerHTML = '<i class="fas fa-link"></i>', 2000);
+        });
+    }
+</script>
 {% endblock %}

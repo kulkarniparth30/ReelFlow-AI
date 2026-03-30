@@ -4,7 +4,19 @@
 
 {% block content %}
 <section class="hero-section">
-    <div class="container">
+    <!-- 3D Floating Elements -->
+    <div class="hero-3d-elements">
+        <div class="floating-shape shape-1"></div>
+        <div class="floating-shape shape-2"></div>
+        <div class="floating-shape shape-3"></div>
+        <div class="floating-shape shape-4"></div>
+        <div class="floating-shape shape-5"></div>
+        <div class="glow-orb orb-1"></div>
+        <div class="glow-orb orb-2"></div>
+        <div class="glow-orb orb-3"></div>
+    </div>
+
+    <div class="container hero-container">
         <div class="hero-badge">⚡ AI-Powered Reel Creation</div>
         <h1 class="hero-title">Create <span class="text-gradient">Amazing</span> Instagram Reels with AI</h1>
         <p class="hero-subtitle">Transform your images into engaging reels with our AI-powered platform. Just upload, describe, and let the magic happen.</p>
@@ -16,38 +28,101 @@
                 <i class="fas fa-play"></i> View Gallery
             </a>
         </div>
+
+        <!-- Stats Bar -->
+        <div class="hero-stats">
+            <div class="stat-item">
+                <div class="stat-number">8+</div>
+                <div class="stat-label">Transitions</div>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-item">
+                <div class="stat-number">AI</div>
+                <div class="stat-label">Voiceover</div>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-item">
+                <div class="stat-number">HD</div>
+                <div class="stat-label">1080×1920</div>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-item">
+                <div class="stat-number">∞</div>
+                <div class="stat-label">Free Reels</div>
+            </div>
+        </div>
     </div>
 </section>
 
 <section class="features-section">
     <div class="container">
         <h2 class="section-title">Why Choose <span class="text-gradient">ReelFlow</span>?</h2>
-        <div class="row g-4">
-            <div class="col-md-4">
-                <div class="feature-card">
-                    <div class="feature-icon-wrapper">
-                        <i class="fas fa-magic feature-icon"></i>
+        <p class="section-subtitle">Everything you need to create viral content in minutes</p>
+        <div class="features-grid">
+            <div class="feature-card-3d" onmousemove="tiltCard(event, this)" onmouseleave="resetCard(this)">
+                <div class="feature-card-inner">
+                    <div class="feature-glow"></div>
+                    <div class="feature-icon-3d">
+                        <i class="fas fa-wand-magic-sparkles"></i>
                     </div>
                     <h3>AI-Powered Editing</h3>
-                    <p>Let our AI analyze and enhance your videos automatically with intelligent processing</p>
+                    <p>Let our AI analyze and enhance your content automatically with intelligent processing and smart filters.</p>
+                    <div class="feature-tag">Smart AI</div>
                 </div>
             </div>
-            <div class="col-md-4">
-                <div class="feature-card">
-                    <div class="feature-icon-wrapper">
-                        <i class="fas fa-film feature-icon"></i>
+            <div class="feature-card-3d" onmousemove="tiltCard(event, this)" onmouseleave="resetCard(this)">
+                <div class="feature-card-inner">
+                    <div class="feature-glow"></div>
+                    <div class="feature-icon-3d">
+                        <i class="fas fa-film"></i>
                     </div>
-                    <h3>Smart Stitching</h3>
-                    <p>Seamlessly combine multiple clips into perfect reels with smooth transitions</p>
+                    <h3>8+ Transitions</h3>
+                    <p>Fade, Ken Burns zoom, slide, blur, rotate — choose cinematic transitions that make your reels pop.</p>
+                    <div class="feature-tag">Effects</div>
                 </div>
             </div>
-            <div class="col-md-4">
-                <div class="feature-card">
-                    <div class="feature-icon-wrapper">
-                        <i class="fas fa-microphone feature-icon"></i>
+            <div class="feature-card-3d" onmousemove="tiltCard(event, this)" onmouseleave="resetCard(this)">
+                <div class="feature-card-inner">
+                    <div class="feature-glow"></div>
+                    <div class="feature-icon-3d">
+                        <i class="fas fa-microphone-lines"></i>
                     </div>
                     <h3>AI Voice Generation</h3>
-                    <p>Add AI-generated voiceovers from your text descriptions instantly</p>
+                    <p>Type your script, and our AI generates natural-sounding voiceovers instantly — no recording needed.</p>
+                    <div class="feature-tag">Voice AI</div>
+                </div>
+            </div>
+            <div class="feature-card-3d" onmousemove="tiltCard(event, this)" onmouseleave="resetCard(this)">
+                <div class="feature-card-inner">
+                    <div class="feature-glow"></div>
+                    <div class="feature-icon-3d">
+                        <i class="fas fa-music"></i>
+                    </div>
+                    <h3>Background Music</h3>
+                    <p>Mix background tracks behind your voiceover at the perfect volume. Upload your own or pick from our library.</p>
+                    <div class="feature-tag">Audio</div>
+                </div>
+            </div>
+            <div class="feature-card-3d" onmousemove="tiltCard(event, this)" onmouseleave="resetCard(this)">
+                <div class="feature-card-inner">
+                    <div class="feature-glow"></div>
+                    <div class="feature-icon-3d">
+                        <i class="fas fa-closed-captioning"></i>
+                    </div>
+                    <h3>Auto Captions</h3>
+                    <p>Add per-image text overlays that burn beautifully onto your reel with professional typography.</p>
+                    <div class="feature-tag">Text</div>
+                </div>
+            </div>
+            <div class="feature-card-3d" onmousemove="tiltCard(event, this)" onmouseleave="resetCard(this)">
+                <div class="feature-card-inner">
+                    <div class="feature-glow"></div>
+                    <div class="feature-icon-3d">
+                        <i class="fas fa-gauge-high"></i>
+                    </div>
+                    <h3>Real-Time Progress</h3>
+                    <p>Watch your reel being built with a live progress bar. Navigate freely — we'll notify you when it's done.</p>
+                    <div class="feature-tag">Live</div>
                 </div>
             </div>
         </div>
@@ -57,13 +132,92 @@
 <section class="showcase-section">
     <div class="container">
         <h2 class="section-title">Featured <span class="text-gradient">Creations</span></h2>
-        <div class="image-grid">
-            <img src="{{ url_for('static', filename='1.jpg') }}" alt="Reel Example 1" class="showcase-image">
-            <img src="{{ url_for('static', filename='2.jpg') }}" alt="Reel Example 2" class="showcase-image">
-            <img src="{{ url_for('static', filename='3.jpg') }}" alt="Reel Example 3" class="showcase-image">
-            <img src="{{ url_for('static', filename='4.jpg') }}" alt="Reel Example 4" class="showcase-image">
-            <img src="{{ url_for('static', filename='5.jpg') }}" alt="Reel Example 5" class="showcase-image">
+        <p class="section-subtitle">See what's possible with ReelFlow AI</p>
+        <div class="showcase-grid">
+            <div class="showcase-card">
+                <img src="{{ url_for('static', filename='1.jpg') }}" alt="Reel Example 1" class="showcase-image">
+                <div class="showcase-overlay">
+                    <i class="fas fa-play-circle"></i>
+                </div>
+            </div>
+            <div class="showcase-card">
+                <img src="{{ url_for('static', filename='2.jpg') }}" alt="Reel Example 2" class="showcase-image">
+                <div class="showcase-overlay">
+                    <i class="fas fa-play-circle"></i>
+                </div>
+            </div>
+            <div class="showcase-card">
+                <img src="{{ url_for('static', filename='3.jpg') }}" alt="Reel Example 3" class="showcase-image">
+                <div class="showcase-overlay">
+                    <i class="fas fa-play-circle"></i>
+                </div>
+            </div>
+            <div class="showcase-card">
+                <img src="{{ url_for('static', filename='4.jpg') }}" alt="Reel Example 4" class="showcase-image">
+                <div class="showcase-overlay">
+                    <i class="fas fa-play-circle"></i>
+                </div>
+            </div>
+            <div class="showcase-card">
+                <img src="{{ url_for('static', filename='5.jpg') }}" alt="Reel Example 5" class="showcase-image">
+                <div class="showcase-overlay">
+                    <i class="fas fa-play-circle"></i>
+                </div>
+            </div>
         </div>
     </div>
 </section>
+
+<!-- CTA Section -->
+<section class="cta-section">
+    <div class="container">
+        <div class="cta-card">
+            <h2>Ready to Create Your First <span class="text-gradient">Reel</span>?</h2>
+            <p>It takes less than a minute. Upload images, add your script, and watch the magic.</p>
+            <a href="/create" class="cta-button primary cta-large">
+                <i class="fas fa-rocket"></i> Get Started Free
+            </a>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // 3D Tilt Card Effect
+    function tiltCard(e, card) {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
+        const rotateX = (y - centerY) / 12;
+        const rotateY = (centerX - x) / 12;
+        
+        card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.03, 1.03, 1.03)`;
+        
+        // Move glow to cursor position
+        const glow = card.querySelector('.feature-glow');
+        if (glow) {
+            glow.style.left = x + 'px';
+            glow.style.top = y + 'px';
+            glow.style.opacity = '1';
+        }
+    }
+
+    function resetCard(card) {
+        card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) scale3d(1, 1, 1)';
+        const glow = card.querySelector('.feature-glow');
+        if (glow) glow.style.opacity = '0';
+    }
+
+    // Parallax on scroll
+    window.addEventListener('scroll', () => {
+        const scrollY = window.scrollY;
+        document.querySelectorAll('.floating-shape').forEach((shape, i) => {
+            const speed = 0.02 + (i * 0.01);
+            shape.style.transform = `translateY(${scrollY * speed}px)`;
+        });
+    });
+</script>
 {% endblock %}

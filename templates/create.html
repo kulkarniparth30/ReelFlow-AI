@@ -3,7 +3,7 @@
 {% block title %}Create Reel - AI Reel Generator{% endblock %}
 
 {% block extra_css %}
-<link rel="stylesheet" href="{{ url_for('static', filename='css/create.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/create.css') }}?v=4.0">
 {% endblock %}
 
 {% block content %}
@@ -15,25 +15,28 @@
                     <i class="fas fa-video"></i>
                 </div>
                 <h1 class="upload-title">Create Your <span class="text-gradient">Reel</span></h1>
-                <p class="upload-instructions">Upload your image files and add a description for the AI voiceover. You can upload multiple files.</p>
+                <p class="upload-instructions">Upload your images, add captions, choose music & transitions — let AI do the rest.</p>
             </div>
 
             <form action="/create" enctype="multipart/form-data" method="post" class="dropzone" id="myDropzone">
+                <!-- Upload Images Section -->
                 <div class="form-section">
                     <label class="form-section-label"><i class="fas fa-images"></i> Upload Images</label>
                     <div class="fallback">
                         <div id="fileInputs">
                             <div class="file-input-group">
                                 <input name="file1" type="file" class="file-input" />
+                                <input name="caption1" type="text" class="caption-input" placeholder="Caption (optional)" />
+                                <input name="duration1" type="number" class="duration-input" value="1" min="0.5" step="0.5" title="Duration (seconds)" />
                                 <input name="uuid" type="hidden" value="{{myid}}">
-                                <button type="button" class="remove-file-btn" onclick="removeFileInput(this)"
-                                    disabled>×</button>
+                                <button type="button" class="remove-file-btn" onclick="removeFileInput(this)" disabled>×</button>
                             </div>
                         </div>
                         <button type="button" class="add-file-btn" onclick="addFileInput()"><i class="fas fa-plus"></i> Add File</button>
                     </div>
                 </div>
 
+                <!-- Voice Description -->
                 <div class="form-section">
                     <label class="form-section-label"><i class="fas fa-microphone"></i> Voice Description</label>
                     <div class="text-input-container">
@@ -42,10 +45,61 @@
                     </div>
                 </div>
 
+                <!-- Background Music -->
+                <div class="form-section">
+                    <label class="form-section-label"><i class="fas fa-music"></i> Background Music</label>
+                    <div class="select-container">
+                        <select name="music" id="musicSelect" class="custom-select">
+                            <option value="none">None — Voiceover Only</option>
+                            {% for song in songs %}
+                            <option value="{{ song }}">🎵 {{ song }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Transition Effects -->
+                <div class="form-section">
+                    <label class="form-section-label"><i class="fas fa-film"></i> Transition Effect</label>
+                    <div class="select-container">
+                        <select name="transition" id="transitionSelect" class="custom-select">
+                            <option value="none">None — Hard Cut</option>
+                            <option value="fade">Fade In / Fade Out</option>
+                            <option value="zoom">Ken Burns (Slow Zoom)</option>
+                            <option value="zoom_out">Zoom Out</option>
+                            <option value="slide_left">Slide Left</option>
+                            <option value="slide_right">Slide Right</option>
+                            <option value="blur">Blur Transition</option>
+                            <option value="rotate">Gentle Rotate</option>
+                        </select>
+                    </div>
+                </div>
+
                 <button type="submit" class="submit-btn" id="submitBtn">
                     <i class="fas fa-rocket"></i> Create Reel
                 </button>
             </form>
+
+            <!-- Progress Tracking Section (hidden by default) -->
+            <div id="progressSection" class="progress-section" style="display: none;">
+                <div class="progress-header">
+                    <div class="progress-icon"><i class="fas fa-cog fa-spin"></i></div>
+                    <h3>Generating Your Reel</h3>
+                    <p id="progressStatus">Queued for processing...</p>
+                </div>
+                <div class="progress-bar-container">
+                    <div class="progress-bar-fill" id="progressBar"></div>
+                </div>
+                <div class="progress-stages">
+                    <div class="stage" id="stage-queued"><i class="fas fa-clock"></i> Queued</div>
+                    <div class="stage" id="stage-audio"><i class="fas fa-microphone"></i> Audio</div>
+                    <div class="stage" id="stage-video"><i class="fas fa-video"></i> Video</div>
+                    <div class="stage" id="stage-done"><i class="fas fa-check-circle"></i> Done</div>
+                </div>
+                <a id="viewReelBtn" href="/gallery" class="submit-btn view-reel-btn" style="display: none;">
+                    <i class="fas fa-play"></i> View in Gallery
+                </a>
+            </div>
         </div>
     </div>
 </section>
@@ -53,7 +107,7 @@
 
 {% block extra_js %}
 <script>
-    let fileCounter = 2; // Start from 2 since we already have file1
+    let fileCounter = 2;
 
     function addFileInput() {
         const fileInputs = document.getElementById('fileInputs');
@@ -61,6 +115,8 @@
         newFileInput.className = 'file-input-group';
         newFileInput.innerHTML = `
             <input name="file${fileCounter}" type="file" class="file-input" />
+            <input name="caption${fileCounter}" type="text" class="caption-input" placeholder="Caption (optional)" />
+            <input name="duration${fileCounter}" type="number" class="duration-input" value="1" min="0.5" step="0.5" title="Duration (seconds)" />
             <button type="button" class="remove-file-btn" onclick="removeFileInput(this)">×</button>
         `;
         fileInputs.appendChild(newFileInput);
@@ -70,6 +126,110 @@
     function removeFileInput(button) {
         const fileInputGroup = button.parentElement;
         fileInputGroup.remove();
+    }
+
+    // On page load: check if there's an in-progress reel from a previous session
+    window.addEventListener('DOMContentLoaded', function() {
+        const savedReelId = localStorage.getItem('reelflow_processing_id');
+        if (savedReelId) {
+            // Check if it's still processing
+            fetch(`/status/${savedReelId}`)
+                .then(res => res.json())
+                .then(data => {
+                    if (data.status && data.status !== 'done' && !data.status.startsWith('error')) {
+                        // Resume showing progress
+                        document.getElementById('myDropzone').style.display = 'none';
+                        document.getElementById('progressSection').style.display = 'block';
+                        updateProgress(data.status);
+                        pollStatus(savedReelId);
+                    } else {
+                        // Clear completed/errored reel
+                        localStorage.removeItem('reelflow_processing_id');
+                    }
+                })
+                .catch(() => localStorage.removeItem('reelflow_processing_id'));
+        }
+    });
+
+    // Form submission with progress tracking
+    const form = document.getElementById('myDropzone');
+    form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        const formData = new FormData(form);
+        const reelId = formData.get('uuid');
+
+        // Save reel ID to localStorage for navigation resilience
+        localStorage.setItem('reelflow_processing_id', reelId);
+
+        // Hide form, show progress
+        form.style.display = 'none';
+        document.getElementById('progressSection').style.display = 'block';
+
+        // Submit the form data via fetch
+        fetch('/create', {
+            method: 'POST',
+            body: formData
+        }).then(response => response.json()).then(data => {
+            pollStatus(reelId);
+        }).catch(err => {
+            pollStatus(reelId);
+        });
+    });
+
+    function pollStatus(reelId) {
+        const interval = setInterval(() => {
+            fetch(`/status/${reelId}`)
+                .then(res => res.json())
+                .then(data => {
+                    updateProgress(data.status);
+                    if (data.status === 'done') {
+                        clearInterval(interval);
+                        localStorage.removeItem('reelflow_processing_id');
+                    } else if (data.status && data.status.startsWith('error')) {
+                        clearInterval(interval);
+                        localStorage.removeItem('reelflow_processing_id');
+                        document.getElementById('progressStatus').textContent = 'Error: ' + data.status;
+                        document.getElementById('progressSection').querySelector('.progress-icon i').className = 'fas fa-exclamation-triangle';
+                    }
+                })
+                .catch(() => {});
+        }, 2000);
+    }
+
+    function updateProgress(status) {
+        const progressBar = document.getElementById('progressBar');
+        const statusText = document.getElementById('progressStatus');
+        const stages = ['queued', 'audio', 'video', 'done'];
+
+        stages.forEach(s => {
+            document.getElementById(`stage-${s}`).classList.remove('active', 'completed');
+        });
+
+        let percent = 0;
+        if (status === 'queued') {
+            percent = 10;
+            statusText.textContent = 'Queued for processing...';
+            document.getElementById('stage-queued').classList.add('active');
+        } else if (status === 'audio') {
+            percent = 40;
+            statusText.textContent = 'Generating AI voiceover...';
+            document.getElementById('stage-queued').classList.add('completed');
+            document.getElementById('stage-audio').classList.add('active');
+        } else if (status === 'video') {
+            percent = 70;
+            statusText.textContent = 'Stitching video with effects...';
+            document.getElementById('stage-queued').classList.add('completed');
+            document.getElementById('stage-audio').classList.add('completed');
+            document.getElementById('stage-video').classList.add('active');
+        } else if (status === 'done') {
+            percent = 100;
+            statusText.textContent = 'Your reel is ready! 🎉';
+            stages.forEach(s => document.getElementById(`stage-${s}`).classList.add('completed'));
+            document.getElementById('progressSection').querySelector('.progress-icon i').className = 'fas fa-check-circle';
+            document.getElementById('viewReelBtn').style.display = 'flex';
+        }
+
+        progressBar.style.width = percent + '%';
     }
 </script>
 {% endblock %}

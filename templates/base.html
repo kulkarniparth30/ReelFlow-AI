@@ -42,6 +42,11 @@
                     <li class="nav-item">
                         <a class="nav-link" href="/gallery"><i class="fas fa-play-circle"></i> Gallery</a>
                     </li>
+                    <li class="nav-item" id="processingIndicator" style="display: none;">
+                        <a class="nav-link processing-link" href="/create">
+                            <i class="fas fa-cog fa-spin"></i> Processing...
+                        </a>
+                    </li>
                 </ul>
             </div>
         </div>
@@ -70,6 +75,30 @@
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Global: show processing indicator in navbar if a reel is being generated
+        (function() {
+            const reelId = localStorage.getItem('reelflow_processing_id');
+            if (reelId) {
+                const indicator = document.getElementById('processingIndicator');
+                if (indicator) indicator.style.display = 'block';
+                
+                // Poll to clear when done
+                const checkDone = setInterval(() => {
+                    fetch(`/status/${reelId}`)
+                        .then(r => r.json())
+                        .then(d => {
+                            if (d.status === 'done' || (d.status && d.status.startsWith('error'))) {
+                                localStorage.removeItem('reelflow_processing_id');
+                                if (indicator) indicator.style.display = 'none';
+                                clearInterval(checkDone);
+                            }
+                        })
+                        .catch(() => {});
+                }, 3000);
+            }
+        })();
+    </script>
     {% block extra_js %}{% endblock %}
 </body>
 
